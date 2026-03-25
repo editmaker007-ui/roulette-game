@@ -1,0 +1,3718 @@
+================================================================================
+  ROULETTEGAMESTAR.COM — COMPLETE SOURCE CODE
+  All files concatenated in order. Each section shows the file path at the top.
+================================================================================
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/index.html
+════════════════════════════════════════════════════════════════════════════════
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+
+    <title>RouletteGamestar.com – Premium Online Roulette</title>
+    <meta name="description" content="Play premium roulette online at RouletteGamestar.com. Singleplayer against the house or multiplayer with friends. No download required." />
+    <meta name="keywords" content="roulette, online roulette, casino game, multiplayer roulette, free roulette, RouletteGamestar" />
+    <meta name="author" content="RouletteGamestar.com" />
+    <link rel="canonical" href="https://www.roulettegamestar.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.roulettegamestar.com/" />
+    <meta property="og:title" content="RouletteGamestar.com – Premium Online Roulette" />
+    <meta property="og:description" content="Experience the ultimate luxury casino right from your browser. Play singleplayer against the house or invite friends for multiplayer roulette." />
+    <meta property="og:image" content="https://www.roulettegamestar.com/images/roulette-wheel.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.roulettegamestar.com/" />
+    <meta name="twitter:title" content="RouletteGamestar.com – Premium Online Roulette" />
+    <meta name="twitter:description" content="Experience the ultimate luxury casino right from your browser. Play singleplayer or multiplayer roulette with friends." />
+    <meta name="twitter:image" content="https://www.roulettegamestar.com/images/roulette-wheel.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/logo.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/public/favicon.svg
+════════════════════════════════════════════════════════════════════════════════
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="32" fill="#0f1f14"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#c9a227" stroke-width="3"/>
+  <circle cx="32" cy="32" r="6" fill="#c9a227"/>
+  <line x1="32" y1="6" x2="32" y2="18" stroke="#c9a227" stroke-width="2"/>
+  <line x1="32" y1="46" x2="32" y2="58" stroke="#c9a227" stroke-width="2"/>
+  <line x1="6" y1="32" x2="18" y2="32" stroke="#c9a227" stroke-width="2"/>
+  <line x1="46" y1="32" x2="58" y2="32" stroke="#c9a227" stroke-width="2"/>
+  <line x1="14" y1="14" x2="22.5" y2="22.5" stroke="#c9a227" stroke-width="2"/>
+  <line x1="41.5" y1="41.5" x2="50" y2="50" stroke="#c9a227" stroke-width="2"/>
+  <line x1="50" y1="14" x2="41.5" y2="22.5" stroke="#c9a227" stroke-width="2"/>
+  <line x1="22.5" y1="41.5" x2="14" y2="50" stroke="#c9a227" stroke-width="2"/>
+</svg>
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/index.css
+════════════════════════════════════════════════════════════════════════════════
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Cinzel', serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-roulette-red: hsl(var(--roulette-red));
+  --color-roulette-black: hsl(var(--roulette-black));
+  --color-roulette-green: hsl(var(--roulette-green));
+  --color-gold: hsl(var(--gold));
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Dark Luxury Casino Theme */
+  --background: 160 10% 6%;
+  --foreground: 46 20% 90%;
+  
+  --card: 160 15% 9%;
+  --card-foreground: 46 20% 90%;
+  --card-border: 46 30% 20%;
+  
+  --popover: 160 15% 9%;
+  --popover-foreground: 46 20% 90%;
+  --popover-border: 46 30% 20%;
+
+  /* Primary is Gold */
+  --primary: 46 65% 52%;
+  --primary-foreground: 0 0% 10%;
+  
+  /* Secondary is Deep Green Felt */
+  --secondary: 142 60% 15%;
+  --secondary-foreground: 46 20% 90%;
+
+  --muted: 160 10% 15%;
+  --muted-foreground: 160 10% 60%;
+
+  --accent: 46 65% 52%;
+  --accent-foreground: 0 0% 10%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 46 30% 20%;
+  --input: 160 10% 15%;
+  --ring: 46 65% 52%;
+
+  --roulette-red: 350 80% 45%;
+  --roulette-black: 0 0% 12%;
+  --roulette-green: 142 70% 25%;
+  --gold: 46 65% 52%;
+
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background-image: radial-gradient(circle at 50% 0%, hsl(160 15% 12%) 0%, hsl(160 10% 6%) 100%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, hsl(46, 80%, 70%) 0%, hsl(46, 65%, 52%) 50%, hsl(46, 90%, 40%) 100%);
+  }
+  
+  .text-gold-gradient {
+    background: linear-gradient(135deg, hsl(46, 80%, 70%) 0%, hsl(46, 65%, 52%) 50%, hsl(46, 90%, 40%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gold-gradient {
+    border-image: linear-gradient(135deg, hsl(46, 80%, 70%) 0%, hsl(46, 65%, 52%) 50%, hsl(46, 90%, 40%) 100%) 1;
+  }
+
+  .table-grid {
+    display: grid;
+    grid-template-columns: 60px repeat(12, minmax(40px, 1fr));
+    grid-template-rows: repeat(5, 1fr);
+    gap: 2px;
+  }
+  
+  .glass-panel {
+    @apply bg-card/80 backdrop-blur-md border border-white/5 shadow-2xl;
+  }
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/main.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "./index.css";
+
+createRoot(document.getElementById("root")!).render(<App />);
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/App.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { Switch, Route, Router as WouterRouter } from "wouter";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+import Home from "@/pages/Home";
+import Game from "@/pages/Game";
+import Lobby from "@/pages/Lobby";
+import MultiplayerRoom from "@/pages/MultiplayerRoom";
+import Login from "@/pages/Login";
+import Leaderboard from "@/pages/Leaderboard";
+import NotFound from "@/pages/not-found";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/login" component={Login} />
+      <Route path="/" component={Home} />
+      <Route path="/singleplayer" component={Game} />
+      <Route path="/multiplayer" component={Lobby} />
+      <Route path="/multiplayer/:roomCode" component={MultiplayerRoom} />
+      <Route path="/leaderboard" component={Leaderboard} />
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <Router />
+        </WouterRouter>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/lib/constants.ts
+════════════════════════════════════════════════════════════════════════════════
+
+export const RED_NUMBERS = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+export const BLACK_NUMBERS = [2, 4, 6, 8, 10, 11, 13, 15, 17, 20, 22, 24, 26, 28, 29, 31, 33, 35];
+
+export function getNumberColor(num: number): 'red' | 'black' | 'green' {
+  if (num === 0) return 'green';
+  return RED_NUMBERS.includes(num) ? 'red' : 'black';
+}
+
+export const TABLE_ROWS = [
+  [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36],
+  [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35],
+  [1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34],
+];
+
+export const CHIP_VALUES = [1, 5, 10, 25, 50, 100, 500];
+
+export type BetType = 'number' | 'red' | 'black' | 'green' | 'odd' | 'even' | 'low' | 'high';
+
+export interface SelectedBet {
+  type: BetType;
+  value?: string;
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/lib/utils.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import { type ClassValue, clsx } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+
+export function formatCurrency(amount: number) {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/store/use-session-store.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import type { Room } from "@workspace/api-client-react/src/generated/api.schemas";
+
+interface SessionState {
+  sessionId: string | null;
+  playerName: string | null;
+  balance: number;
+  gameMode: 'singleplayer' | 'multiplayer' | null;
+  room: Room | null;
+  login: (sessionId: string, playerName: string, balance: number) => void;
+  updateBalance: (newBalance: number) => void;
+  setGameMode: (mode: 'singleplayer' | 'multiplayer' | null) => void;
+  setRoom: (room: Room | null) => void;
+  logout: () => void;
+}
+
+export const useSessionStore = create<SessionState>()(
+  persist(
+    (set) => ({
+      sessionId: null,
+      playerName: null,
+      balance: 0,
+      gameMode: null,
+      room: null,
+      login: (sessionId, playerName, balance) =>
+        set({ sessionId, playerName, balance }),
+      updateBalance: (balance) =>
+        set({ balance }),
+      setGameMode: (gameMode) =>
+        set({ gameMode }),
+      setRoom: (room) =>
+        set({ room }),
+      logout: () =>
+        set({ sessionId: null, playerName: null, balance: 0, gameMode: null, room: null }),
+    }),
+    {
+      name: 'roulette-gamestar-session',
+    }
+  )
+);
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/hooks/use-game.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  createSession,
+  rouletteSpin,
+  getRouletteLeaderboardQueryOptions
+} from "@workspace/api-client-react";
+import type { SpinRequest, SessionRequest, Session, SpinResult } from "@workspace/api-client-react/src/generated/api.schemas";
+import { useSessionStore } from "@/store/use-session-store";
+import { useToast } from "@/hooks/use-toast";
+
+export function useLogin() {
+  const login = useSessionStore((state) => state.login);
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (data: SessionRequest) => {
+      return createSession(data);
+    },
+    onSuccess: (data: Session) => {
+      login(data.sessionId, data.playerName, data.balance);
+      toast({
+        title: "Welcome to Gamestar",
+        description: `Good luck, ${data.playerName}!`,
+      });
+    },
+    onError: (err: any) => {
+      toast({
+        variant: "destructive",
+        title: "Connection Error",
+        description: err.message || "Failed to enter the casino.",
+      });
+    }
+  });
+}
+
+export function useSpin() {
+  const queryClient = useQueryClient();
+  const updateBalance = useSessionStore((state) => state.updateBalance);
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (data: SpinRequest) => {
+      return rouletteSpin(data);
+    },
+    onSuccess: (data: SpinResult) => {
+      updateBalance(data.newBalance);
+      queryClient.invalidateQueries({ queryKey: getRouletteLeaderboardQueryOptions().queryKey });
+    },
+    onError: (err: any) => {
+      toast({
+        variant: "destructive",
+        title: "Spin Failed",
+        description: err.message || "The dealer stopped the wheel.",
+      });
+    }
+  });
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/hooks/use-toast.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+
+import type {
+  ToastActionElement,
+  ToastProps,
+} from "@/components/ui/toast"
+
+const TOAST_LIMIT = 1
+const TOAST_REMOVE_DELAY = 1000000
+
+type ToasterToast = ToastProps & {
+  id: string
+  title?: React.ReactNode
+  description?: React.ReactNode
+  action?: ToastActionElement
+}
+
+const actionTypes = {
+  ADD_TOAST: "ADD_TOAST",
+  UPDATE_TOAST: "UPDATE_TOAST",
+  DISMISS_TOAST: "DISMISS_TOAST",
+  REMOVE_TOAST: "REMOVE_TOAST",
+} as const
+
+let count = 0
+
+function genId() {
+  count = (count + 1) % Number.MAX_SAFE_INTEGER
+  return count.toString()
+}
+
+type ActionType = typeof actionTypes
+
+type Action =
+  | {
+      type: ActionType["ADD_TOAST"]
+      toast: ToasterToast
+    }
+  | {
+      type: ActionType["UPDATE_TOAST"]
+      toast: Partial<ToasterToast>
+    }
+  | {
+      type: ActionType["DISMISS_TOAST"]
+      toastId?: ToasterToast["id"]
+    }
+  | {
+      type: ActionType["REMOVE_TOAST"]
+      toastId?: ToasterToast["id"]
+    }
+
+interface State {
+  toasts: ToasterToast[]
+}
+
+const toastTimeouts = new Map<string, ReturnType<typeof setTimeout>>()
+
+const addToRemoveQueue = (toastId: string) => {
+  if (toastTimeouts.has(toastId)) {
+    return
+  }
+
+  const timeout = setTimeout(() => {
+    toastTimeouts.delete(toastId)
+    dispatch({
+      type: "REMOVE_TOAST",
+      toastId: toastId,
+    })
+  }, TOAST_REMOVE_DELAY)
+
+  toastTimeouts.set(toastId, timeout)
+}
+
+export const reducer = (state: State, action: Action): State => {
+  switch (action.type) {
+    case "ADD_TOAST":
+      return {
+        ...state,
+        toasts: [action.toast, ...state.toasts].slice(0, TOAST_LIMIT),
+      }
+
+    case "UPDATE_TOAST":
+      return {
+        ...state,
+        toasts: state.toasts.map((t) =>
+          t.id === action.toast.id ? { ...t, ...action.toast } : t
+        ),
+      }
+
+    case "DISMISS_TOAST": {
+      const { toastId } = action
+
+      if (toastId) {
+        addToRemoveQueue(toastId)
+      } else {
+        state.toasts.forEach((toast) => {
+          addToRemoveQueue(toast.id)
+        })
+      }
+
+      return {
+        ...state,
+        toasts: state.toasts.map((t) =>
+          t.id === toastId || toastId === undefined
+            ? {
+                ...t,
+                open: false,
+              }
+            : t
+        ),
+      }
+    }
+    case "REMOVE_TOAST":
+      if (action.toastId === undefined) {
+        return {
+          ...state,
+          toasts: [],
+        }
+      }
+      return {
+        ...state,
+        toasts: state.toasts.filter((t) => t.id !== action.toastId),
+      }
+  }
+}
+
+const listeners: Array<(state: State) => void> = []
+
+let memoryState: State = { toasts: [] }
+
+function dispatch(action: Action) {
+  memoryState = reducer(memoryState, action)
+  listeners.forEach((listener) => {
+    listener(memoryState)
+  })
+}
+
+type Toast = Omit<ToasterToast, "id">
+
+function toast({ ...props }: Toast) {
+  const id = genId()
+
+  const update = (props: ToasterToast) =>
+    dispatch({
+      type: "UPDATE_TOAST",
+      toast: { ...props, id },
+    })
+  const dismiss = () => dispatch({ type: "DISMISS_TOAST", toastId: id })
+
+  dispatch({
+    type: "ADD_TOAST",
+    toast: {
+      ...props,
+      id,
+      open: true,
+      onOpenChange: (open) => {
+        if (!open) dismiss()
+      },
+    },
+  })
+
+  return {
+    id: id,
+    dismiss,
+    update,
+  }
+}
+
+function useToast() {
+  const [state, setState] = React.useState<State>(memoryState)
+
+  React.useEffect(() => {
+    listeners.push(setState)
+    return () => {
+      const index = listeners.indexOf(setState)
+      if (index > -1) {
+        listeners.splice(index, 1)
+      }
+    }
+  }, [state])
+
+  return {
+    ...state,
+    toast,
+    dismiss: (toastId?: string) => dispatch({ type: "DISMISS_TOAST", toastId }),
+  }
+}
+
+export { useToast, toast }
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/hooks/use-mobile.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+
+const MOBILE_BREAKPOINT = 768
+
+export function useIsMobile() {
+  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
+
+  React.useEffect(() => {
+    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
+    const onChange = () => {
+      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    }
+    mql.addEventListener("change", onChange)
+    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    return () => mql.removeEventListener("change", onChange)
+  }, [])
+
+  return !!isMobile
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/pages/Login.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
+import { useLogin } from "@/hooks/use-game";
+import { useSessionStore } from "@/store/use-session-store";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Gamepad2 } from "lucide-react";
+
+export default function Login() {
+  const [name, setName] = useState("");
+  const [, setLocation] = useLocation();
+  const sessionId = useSessionStore((state) => state.sessionId);
+  const loginMutation = useLogin();
+
+  useEffect(() => {
+    if (sessionId) {
+      setLocation("/");
+    }
+  }, [sessionId, setLocation]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+
+    loginMutation.mutate({ playerName: name.trim() });
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+      <div
+        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url('${import.meta.env.BASE_URL}images/casino-bg.png')` }}
+      >
+        <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
+      </div>
+
+      <div className="relative z-10 w-full max-w-md glass-panel p-8 sm:p-12 rounded-[2rem] border-white/10 shadow-[0_0_100px_rgba(0,0,0,0.8)]">
+        <div className="text-center mb-10 space-y-4">
+          <div className="w-20 h-20 mx-auto rounded-full bg-gold-gradient flex items-center justify-center shadow-[0_0_30px_rgba(212,175,55,0.3)] mb-6">
+            <Gamepad2 className="w-10 h-10 text-black" />
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-display drop-shadow-lg">Gamestar</h1>
+          <p className="text-white/60 text-lg">Premium Roulette Experience</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-2">
+            <label htmlFor="playerName" className="text-sm font-medium text-white/80 pl-1 uppercase tracking-wider">
+              Enter your name to play
+            </label>
+            <Input
+              id="playerName"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. HighRoller99"
+              className="text-lg h-16 text-center placeholder:text-center placeholder:text-white/20 bg-black/60 border-white/10 focus-visible:ring-primary focus-visible:border-primary transition-all"
+              disabled={loginMutation.isPending}
+              autoComplete="off"
+              maxLength={20}
+              required
+            />
+          </div>
+
+          <Button
+            type="submit"
+            size="lg"
+            className="w-full h-16 text-lg tracking-widest"
+            disabled={!name.trim() || loginMutation.isPending}
+          >
+            {loginMutation.isPending ? "ENTERING CASINO..." : "ENTER CASINO"}
+          </Button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/pages/Home.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { useEffect } from "react";
+import { useLocation, Link } from "wouter";
+import { useSessionStore } from "@/store/use-session-store";
+import { TopBar } from "@/components/layout/TopBar";
+import { Button } from "@/components/ui/button";
+import { Users, User, Gamepad2, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function Home() {
+  const { sessionId } = useSessionStore();
+  const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    if (!sessionId) {
+      setLocation("/login");
+    }
+  }, [sessionId, setLocation]);
+
+  if (!sessionId) return null;
+
+  return (
+    <div className="min-h-screen pt-24 pb-32 px-4 sm:px-8 relative overflow-hidden flex flex-col">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+
+      <TopBar />
+
+      <main className="flex-1 flex flex-col items-center justify-center max-w-5xl mx-auto w-full relative z-10 space-y-16 py-10">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center space-y-6"
+        >
+          <div className="w-24 h-24 mx-auto rounded-full bg-gold-gradient flex items-center justify-center shadow-[0_0_40px_rgba(212,175,55,0.4)] mb-8">
+            <Gamepad2 className="w-12 h-12 text-black" />
+          </div>
+          <h1 className="text-5xl md:text-7xl font-display font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60 drop-shadow-2xl">
+            GAMESTAR ROULETTE
+          </h1>
+          <p className="text-xl md:text-2xl text-white/60 font-light max-w-2xl mx-auto">
+            Experience the ultimate luxury casino right from your browser.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.1 }}
+          >
+            <div className="glass-panel h-full p-8 md:p-12 rounded-[2rem] border-white/10 flex flex-col group hover:border-primary/50 transition-colors">
+              <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-6 text-primary group-hover:scale-110 group-hover:bg-primary/10 transition-all">
+                <User className="w-8 h-8" />
+              </div>
+              <h2 className="text-3xl font-display font-bold text-white mb-4">Singleplayer</h2>
+              <p className="text-white/60 mb-8 flex-1">
+                Play against the house at your own pace. Perfect your strategy and build your stack.
+              </p>
+              <Button asChild size="lg" className="w-full text-lg h-14 group/btn">
+                <Link href="/singleplayer">
+                  PLAY NOW
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            <div className="glass-panel h-full p-8 md:p-12 rounded-[2rem] border-primary/20 flex flex-col group hover:border-primary transition-colors relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-4">
+                <span className="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                  New
+                </span>
+              </div>
+              <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:scale-110 group-hover:bg-primary/20 transition-all">
+                <Users className="w-8 h-8" />
+              </div>
+              <h2 className="text-3xl font-display font-bold text-white mb-4">Multiplayer</h2>
+              <p className="text-white/60 mb-8 flex-1">
+                Create a private room, invite your friends, and play together on the same table.
+              </p>
+              <Button asChild size="lg" variant="secondary" className="w-full text-lg h-14 bg-white hover:bg-gray-200 text-black group/btn">
+                <Link href="/multiplayer">
+                  LOBBY
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/pages/Game.tsx   (Singleplayer)
+════════════════════════════════════════════════════════════════════════════════
+
+import { useState, useEffect } from "react";
+import { useSessionStore } from "@/store/use-session-store";
+import { useLocation } from "wouter";
+import { TopBar } from "@/components/layout/TopBar";
+import { RouletteTable } from "@/components/game/RouletteTable";
+import { ChipSelector } from "@/components/game/ChipSelector";
+import { SpinOverlay } from "@/components/game/SpinOverlay";
+import { Button } from "@/components/ui/button";
+import { useSpin } from "@/hooks/use-game";
+import type { SelectedBet } from "@/lib/constants";
+import { formatCurrency } from "@/lib/utils";
+import type { SpinResult } from "@workspace/api-client-react/src/generated/api.schemas";
+
+export default function Game() {
+  const { sessionId, balance } = useSessionStore();
+  const [, setLocation] = useLocation();
+  const spinMutation = useSpin();
+
+  const [selectedBet, setSelectedBet] = useState<SelectedBet | null>(null);
+  const [betAmount, setBetAmount] = useState<number>(10);
+  const [spinResult, setSpinResult] = useState<SpinResult | null>(null);
+
+  useEffect(() => {
+    if (!sessionId) {
+      setLocation("/login");
+    }
+  }, [sessionId, setLocation]);
+
+  if (!sessionId) return null;
+
+  const handleSpin = () => {
+    if (!selectedBet) return;
+    if (balance < betAmount) return;
+
+    spinMutation.mutate({
+      sessionId,
+      betType: selectedBet.type,
+      betValue: selectedBet.value,
+      betAmount,
+    }, {
+      onSuccess: (result) => {
+        setSpinResult(result);
+      }
+    });
+  };
+
+  const handleCloseResult = () => {
+    setSpinResult(null);
+  };
+
+  const canSpin = selectedBet !== null && balance >= betAmount && !spinMutation.isPending;
+
+  return (
+    <div className="min-h-screen pt-24 pb-32 px-4 sm:px-8 flex flex-col relative overflow-hidden">
+      <TopBar />
+
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+
+      <main className="flex-1 flex flex-col max-w-7xl mx-auto w-full gap-8 lg:gap-12 relative z-10">
+
+        <div className="flex flex-col items-center text-center space-y-4 pt-4 sm:pt-8">
+          <h2 className="text-3xl sm:text-5xl font-display text-white tracking-widest drop-shadow-lg">Place Your Bets</h2>
+          <p className="text-white/60">Minimum bet $1 • Payouts up to 35:1</p>
+        </div>
+
+        <RouletteTable
+          selectedBet={selectedBet}
+          onSelectBet={setSelectedBet}
+          disabled={spinMutation.isPending || !!spinResult}
+        />
+
+        <div className="mt-auto space-y-8">
+          <ChipSelector
+            selectedAmount={betAmount}
+            onSelectAmount={setBetAmount}
+            disabled={spinMutation.isPending || !!spinResult}
+          />
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 glass-panel p-6 rounded-3xl max-w-2xl mx-auto w-full">
+            <div className="flex-1 w-full flex items-center justify-between sm:justify-start gap-4">
+              <div className="space-y-1">
+                <span className="text-sm text-white/50 uppercase tracking-wider">Current Bet</span>
+                <div className="text-2xl font-display text-white">
+                  {selectedBet ? (
+                    <span className="capitalize">{selectedBet.type} {selectedBet.value || ''}</span>
+                  ) : (
+                    <span className="text-white/30">None</span>
+                  )}
+                </div>
+              </div>
+              <div className="text-right sm:text-left sm:ml-8 space-y-1">
+                <span className="text-sm text-white/50 uppercase tracking-wider">Amount</span>
+                <div className="text-2xl font-display text-gold-gradient font-bold">
+                  {formatCurrency(betAmount)}
+                </div>
+              </div>
+            </div>
+
+            <Button
+              size="lg"
+              onClick={handleSpin}
+              disabled={!canSpin}
+              className="w-full sm:w-auto min-w-[200px] text-xl tracking-widest"
+            >
+              {spinMutation.isPending ? "SPINNING..." : "SPIN WHEEL"}
+            </Button>
+          </div>
+        </div>
+      </main>
+
+      <SpinOverlay
+        isSpinning={spinMutation.isPending}
+        result={spinResult}
+        onClose={handleCloseResult}
+      />
+    </div>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/pages/Lobby.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { useState, useEffect } from "react";
+import { useLocation, Link } from "wouter";
+import { useSessionStore } from "@/store/use-session-store";
+import { TopBar } from "@/components/layout/TopBar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { useCreateRoom, useJoinRoom } from "@workspace/api-client-react";
+import { Users, ArrowLeft, Plus } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+export default function Lobby() {
+  const { sessionId } = useSessionStore();
+  const [, setLocation] = useLocation();
+  const [joinCode, setJoinCode] = useState("");
+  const { toast } = useToast();
+
+  const createRoomMutation = useCreateRoom();
+  const joinRoomMutation = useJoinRoom();
+
+  useEffect(() => {
+    if (!sessionId) {
+      setLocation("/login");
+    }
+  }, [sessionId, setLocation]);
+
+  if (!sessionId) return null;
+
+  const handleCreateRoom = () => {
+    createRoomMutation.mutate({
+      data: { sessionId }
+    }, {
+      onSuccess: (room) => {
+        setLocation(`/multiplayer/${room.roomCode}`);
+      },
+      onError: (err: any) => {
+        toast({
+          variant: "destructive",
+          title: "Failed to create room",
+          description: err.message || "Something went wrong.",
+        });
+      }
+    });
+  };
+
+  const handleJoinRoom = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!joinCode.trim()) return;
+
+    const code = joinCode.trim().toUpperCase();
+
+    joinRoomMutation.mutate({
+      roomCode: code,
+      data: { sessionId }
+    }, {
+      onSuccess: (room) => {
+        setLocation(`/multiplayer/${room.roomCode}`);
+      },
+      onError: (err: any) => {
+        toast({
+          variant: "destructive",
+          title: "Failed to join room",
+          description: err.message || "Check the room code and try again.",
+        });
+      }
+    });
+  };
+
+  return (
+    <div className="min-h-screen pt-24 pb-32 px-4 sm:px-8 relative overflow-hidden flex flex-col">
+      <TopBar />
+
+      <main className="flex-1 flex flex-col max-w-3xl mx-auto w-full relative z-10 py-8">
+        <div className="mb-8">
+          <Button asChild variant="ghost" className="text-white/60 hover:text-white mb-6">
+            <Link href="/">
+              <ArrowLeft className="mr-2 w-4 h-4" />
+              Back to Modes
+            </Link>
+          </Button>
+          <h1 className="text-4xl sm:text-5xl font-display font-bold text-white tracking-wide">
+            Multiplayer Lobby
+          </h1>
+          <p className="text-white/60 mt-2 text-lg">
+            Create a new table or join an existing one.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="glass-panel p-8 rounded-3xl border-white/10 flex flex-col">
+            <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-6 text-primary">
+              <Plus className="w-6 h-6" />
+            </div>
+            <h2 className="text-2xl font-display font-bold text-white mb-4">Host a Table</h2>
+            <p className="text-white/60 mb-8 flex-1">
+              Create a private room. As the host, you control when the wheel spins. Invite friends using the room code.
+            </p>
+            <Button
+              size="lg"
+              onClick={handleCreateRoom}
+              disabled={createRoomMutation.isPending}
+              className="w-full text-lg h-14"
+            >
+              {createRoomMutation.isPending ? "CREATING..." : "CREATE ROOM"}
+            </Button>
+          </div>
+
+          <div className="glass-panel p-8 rounded-3xl border-white/10 flex flex-col">
+            <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-6 text-white">
+              <Users className="w-6 h-6" />
+            </div>
+            <h2 className="text-2xl font-display font-bold text-white mb-4">Join a Table</h2>
+            <p className="text-white/60 mb-8 flex-1">
+              Enter a room code provided by a friend to join their table.
+            </p>
+            <form onSubmit={handleJoinRoom} className="space-y-4 mt-auto">
+              <Input
+                value={joinCode}
+                onChange={(e) => setJoinCode(e.target.value)}
+                placeholder="Enter Room Code (e.g. ABC12)"
+                className="h-14 text-center text-lg uppercase bg-black/40 border-white/20 focus-visible:ring-primary"
+                disabled={joinRoomMutation.isPending}
+              />
+              <Button
+                type="submit"
+                size="lg"
+                variant="secondary"
+                disabled={!joinCode.trim() || joinRoomMutation.isPending}
+                className="w-full text-lg h-14 bg-white hover:bg-gray-200 text-black"
+              >
+                {joinRoomMutation.isPending ? "JOINING..." : "JOIN ROOM"}
+              </Button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/pages/MultiplayerRoom.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { useState, useEffect } from "react";
+import { useLocation, useParams } from "wouter";
+import { useSessionStore } from "@/store/use-session-store";
+import { TopBar } from "@/components/layout/TopBar";
+import { RouletteTable } from "@/components/game/RouletteTable";
+import { ChipSelector } from "@/components/game/ChipSelector";
+import { Button } from "@/components/ui/button";
+import { useGetRoom, usePlaceRoomBet, useSpinRoom } from "@workspace/api-client-react";
+import type { SelectedBet } from "@/lib/constants";
+import { formatCurrency, cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
+import { Users, Crown, CheckCircle2, Clock } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+export default function MultiplayerRoom() {
+  const { roomCode } = useParams();
+  const { sessionId, balance, updateBalance } = useSessionStore();
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+
+  const [selectedBet, setSelectedBet] = useState<SelectedBet | null>(null);
+  const [betAmount, setBetAmount] = useState<number>(10);
+  const [spinResultModal, setSpinResultModal] = useState<{
+    number: number;
+    color: string;
+    win: boolean;
+    payout: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!sessionId || !roomCode) {
+      setLocation("/login");
+    }
+  }, [sessionId, roomCode, setLocation]);
+
+  const { data: room, isError, error, refetch } = useGetRoom(
+    roomCode || "",
+    { sessionId: sessionId || "" },
+    {
+      query: {
+        enabled: !!roomCode && !!sessionId,
+        refetchInterval: 2000,
+        retry: 1,
+      }
+    }
+  );
+
+  const placeBetMutation = usePlaceRoomBet();
+  const spinMutation = useSpinRoom();
+
+  useEffect(() => {
+    if (isError) {
+      toast({
+        variant: "destructive",
+        title: "Room Error",
+        description: "Failed to load room or you were disconnected.",
+      });
+      setLocation("/multiplayer");
+    }
+  }, [isError, setLocation, toast]);
+
+  useEffect(() => {
+    if (room?.status === 'result' && room.lastSpinNumber !== undefined && room.lastSpinColor) {
+      const myPlayer = room.players.find(p => p.sessionId === sessionId);
+      if (myPlayer) {
+        updateBalance(myPlayer.balance);
+        setSpinResultModal({
+          number: room.lastSpinNumber,
+          color: room.lastSpinColor,
+          win: (myPlayer.lastPayout ?? 0) > 0,
+          payout: myPlayer.lastPayout ?? 0,
+        });
+        setSelectedBet(null);
+      }
+    } else if (room?.status === 'waiting' || room?.status === 'spinning') {
+      setSpinResultModal(null);
+    }
+  }, [room?.status, room?.lastSpinNumber, room?.lastSpinColor, room?.players, sessionId, updateBalance]);
+
+  if (!sessionId || !roomCode) return null;
+  if (!room) return (
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+    </div>
+  );
+
+  const myPlayer = room.players.find(p => p.sessionId === sessionId);
+  const isHost = myPlayer?.isHost;
+  const hasPlacedBet = myPlayer?.betPlaced;
+  const isWaiting = room.status === 'waiting';
+  const isSpinning = room.status === 'spinning';
+
+  const handlePlaceBet = () => {
+    if (!selectedBet || !myPlayer) return;
+    if (myPlayer.balance < betAmount) {
+      toast({
+        variant: "destructive",
+        title: "Insufficient Funds",
+        description: "You don't have enough balance for this bet.",
+      });
+      return;
+    }
+
+    placeBetMutation.mutate({
+      roomCode,
+      data: {
+        sessionId,
+        betType: selectedBet.type,
+        betAmount,
+        betValue: selectedBet.value,
+      }
+    }, {
+      onSuccess: () => {
+        refetch();
+      },
+      onError: (err: any) => {
+        toast({
+          variant: "destructive",
+          title: "Bet Failed",
+          description: err.message || "Failed to place bet.",
+        });
+      }
+    });
+  };
+
+  const handleSpin = () => {
+    if (!isHost) return;
+    spinMutation.mutate({
+      roomCode,
+      data: { sessionId }
+    }, {
+      onSuccess: () => {
+        refetch();
+      },
+      onError: (err: any) => {
+        toast({
+          variant: "destructive",
+          title: "Spin Failed",
+          description: err.message || "Failed to spin.",
+        });
+      }
+    });
+  };
+
+  return (
+    <div className="min-h-screen pt-24 pb-32 px-4 sm:px-8 relative overflow-hidden flex flex-col md:flex-row gap-6 lg:gap-12">
+      <TopBar />
+
+      <aside className="w-full md:w-80 flex flex-col gap-4 z-10 shrink-0">
+        <div className="glass-panel p-6 rounded-3xl border-white/10 flex flex-col h-full max-h-[80vh]">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-xl font-display font-bold text-white flex items-center gap-2">
+              <Users className="w-5 h-5 text-primary" />
+              Table Players
+            </h2>
+            <div className="text-xs bg-white/10 px-3 py-1 rounded-full font-mono">
+              Room: <span className="text-primary font-bold">{roomCode}</span>
+            </div>
+          </div>
+
+          <div className="space-y-3 overflow-y-auto flex-1 pr-2">
+            {room.players.map((player) => (
+              <div
+                key={player.sessionId}
+                className={cn(
+                  "p-4 rounded-xl flex items-center justify-between border",
+                  player.sessionId === sessionId ? "bg-primary/10 border-primary/30" : "bg-black/20 border-white/5"
+                )}
+              >
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-2">
+                    <span className={cn("font-medium", player.sessionId === sessionId ? "text-primary" : "text-white")}>
+                      {player.playerName}
+                    </span>
+                    {player.isHost && (
+                      <Crown className="w-4 h-4 text-gold-gradient drop-shadow-[0_0_5px_rgba(212,175,55,0.8)]" />
+                    )}
+                  </div>
+                  <span className="text-sm font-mono text-white/60">
+                    {formatCurrency(player.balance)}
+                  </span>
+                </div>
+                <div>
+                  {player.betPlaced ? (
+                    <CheckCircle2 className="w-5 h-5 text-green-400" />
+                  ) : (
+                    <Clock className="w-5 h-5 text-white/20" />
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-white/10 space-y-4">
+            <div className="text-center text-sm text-white/50 mb-2">
+              Round {room.round}
+            </div>
+            {isHost && (
+              <Button
+                onClick={handleSpin}
+                disabled={!isWaiting || spinMutation.isPending}
+                className="w-full h-14 text-lg font-bold tracking-widest bg-gold-gradient text-black hover:brightness-110"
+              >
+                {spinMutation.isPending || isSpinning ? "SPINNING..." : "SPIN WHEEL"}
+              </Button>
+            )}
+            {!isHost && (
+              <div className="text-center p-3 rounded-xl bg-black/40 border border-white/5 text-sm text-white/60">
+                {isSpinning ? "Spinning..." : "Waiting for host to spin..."}
+              </div>
+            )}
+          </div>
+        </div>
+      </aside>
+
+      <main className="flex-1 flex flex-col z-10 max-w-5xl">
+        <div className="flex flex-col items-center text-center space-y-2 mb-8">
+          <h2 className="text-3xl sm:text-5xl font-display text-white tracking-widest drop-shadow-lg">
+            Multiplayer Table
+          </h2>
+          <p className="text-white/60">
+            {isWaiting ? "Place your bets!" : "No more bets."}
+          </p>
+        </div>
+
+        <RouletteTable
+          selectedBet={selectedBet}
+          onSelectBet={setSelectedBet}
+          disabled={!isWaiting || hasPlacedBet || isSpinning}
+        />
+
+        <div className="mt-8 space-y-6">
+          <ChipSelector
+            selectedAmount={betAmount}
+            onSelectAmount={setBetAmount}
+            disabled={!isWaiting || hasPlacedBet || isSpinning}
+          />
+
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 glass-panel p-6 rounded-3xl mx-auto w-full">
+            <div className="flex-1 flex items-center justify-between sm:justify-start gap-8 w-full sm:w-auto">
+              <div className="space-y-1">
+                <span className="text-sm text-white/50 uppercase tracking-wider">Current Bet</span>
+                <div className="text-2xl font-display text-white">
+                  {selectedBet ? (
+                    <span className="capitalize">{selectedBet.type} {selectedBet.value || ''}</span>
+                  ) : (
+                    <span className="text-white/30">None</span>
+                  )}
+                </div>
+              </div>
+              <div className="space-y-1">
+                <span className="text-sm text-white/50 uppercase tracking-wider">Amount</span>
+                <div className="text-2xl font-display text-gold-gradient font-bold">
+                  {formatCurrency(betAmount)}
+                </div>
+              </div>
+            </div>
+
+            <Button
+              size="lg"
+              onClick={handlePlaceBet}
+              disabled={!selectedBet || hasPlacedBet || !isWaiting || placeBetMutation.isPending}
+              className="w-full sm:w-auto min-w-[200px] text-xl tracking-widest h-14"
+            >
+              {hasPlacedBet ? "BET PLACED" : placeBetMutation.isPending ? "PLACING..." : "PLACE BET"}
+            </Button>
+          </div>
+        </div>
+      </main>
+
+      <AnimatePresence>
+        {(isSpinning || spinResultModal) && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          >
+            {isSpinning && !spinResultModal ? (
+              <div className="flex flex-col items-center">
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                  className="w-32 h-32 sm:w-48 sm:h-48 rounded-full border-[12px] border-t-primary border-r-roulette-red border-b-primary border-l-roulette-black shadow-[0_0_50px_rgba(212,175,55,0.5)]"
+                />
+                <h2 className="mt-8 text-2xl sm:text-4xl font-display text-white animate-pulse">
+                  Wheel is spinning...
+                </h2>
+              </div>
+            ) : spinResultModal ? (
+              <motion.div
+                initial={{ scale: 0.5, opacity: 0, y: 50 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                transition={{ type: "spring", bounce: 0.5 }}
+                className="glass-panel p-8 sm:p-12 rounded-3xl text-center max-w-md w-full relative overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gold-gradient opacity-10" />
+
+                <h3 className="text-xl text-white/70 mb-4 font-medium uppercase tracking-widest">Winning Number</h3>
+
+                <div className={`w-32 h-32 mx-auto rounded-full flex items-center justify-center text-6xl font-display font-black text-white shadow-2xl mb-8 border-4 border-white/20
+                  ${spinResultModal.color === 'red' ? 'bg-roulette-red' : spinResultModal.color === 'black' ? 'bg-roulette-black' : 'bg-roulette-green'}
+                `}>
+                  {spinResultModal.number}
+                </div>
+
+                {hasPlacedBet ? (
+                  spinResultModal.win ? (
+                    <div className="space-y-2">
+                      <h2 className="text-4xl sm:text-5xl text-gold-gradient mb-2">You Won!</h2>
+                      <p className="text-2xl text-white font-display">+{formatCurrency(spinResultModal.payout)}</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <h2 className="text-3xl sm:text-4xl text-white/50 mb-2">You Lost</h2>
+                      <p className="text-lg text-white/40">Better luck next spin</p>
+                    </div>
+                  )
+                ) : (
+                  <div className="space-y-2">
+                    <h2 className="text-3xl sm:text-4xl text-white/70 mb-2">Round Over</h2>
+                    <p className="text-lg text-white/40">You didn't bet this round</p>
+                  </div>
+                )}
+
+                <div className="mt-8 pt-6 border-t border-white/10">
+                  <p className="text-sm text-white/40 animate-pulse">Waiting for next round...</p>
+                </div>
+              </motion.div>
+            ) : null}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/pages/Leaderboard.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { useQuery } from "@tanstack/react-query";
+import { getRouletteLeaderboardQueryOptions } from "@workspace/api-client-react";
+import { TopBar } from "@/components/layout/TopBar";
+import { formatCurrency, cn } from "@/lib/utils";
+import { Trophy, Medal, Crown } from "lucide-react";
+import { useSessionStore } from "@/store/use-session-store";
+import { useLocation } from "wouter";
+import { useEffect } from "react";
+
+export default function Leaderboard() {
+  const { sessionId, playerName: currentName } = useSessionStore();
+  const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    if (!sessionId) {
+      setLocation("/login");
+    }
+  }, [sessionId, setLocation]);
+
+  const { data, isLoading, isError } = useQuery({
+    ...getRouletteLeaderboardQueryOptions(),
+    refetchInterval: 10000,
+  });
+
+  if (!sessionId) return null;
+
+  return (
+    <div className="min-h-screen pt-28 pb-20 px-4 sm:px-8">
+      <TopBar />
+
+      <main className="max-w-4xl mx-auto w-full">
+        <div className="text-center mb-12 space-y-4">
+          <div className="w-16 h-16 mx-auto rounded-full bg-gold-gradient flex items-center justify-center mb-4">
+            <Trophy className="w-8 h-8 text-black" />
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-display">Hall of Fame</h1>
+          <p className="text-white/60">The highest rollers in Gamestar</p>
+        </div>
+
+        <div className="glass-panel rounded-3xl overflow-hidden border-white/5">
+          <div className="grid grid-cols-12 gap-4 p-6 border-b border-white/5 bg-black/40 text-xs sm:text-sm font-medium text-white/50 uppercase tracking-widest">
+            <div className="col-span-2 text-center">Rank</div>
+            <div className="col-span-6">Player</div>
+            <div className="col-span-4 text-right pr-4">Balance</div>
+          </div>
+
+          <div className="divide-y divide-white/5 relative min-h-[400px]">
+            {isLoading && (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+              </div>
+            )}
+
+            {isError && (
+              <div className="absolute inset-0 flex items-center justify-center text-red-400">
+                Failed to load leaderboard data.
+              </div>
+            )}
+
+            {data?.entries.map((entry, idx) => {
+              const isCurrentPlayer = entry.playerName === currentName;
+              return (
+                <div
+                  key={`${entry.playerName}-${idx}`}
+                  className={cn(
+                    "grid grid-cols-12 gap-4 p-6 items-center transition-colors hover:bg-white/[0.02]",
+                    isCurrentPlayer && "bg-primary/5 hover:bg-primary/10"
+                  )}
+                >
+                  <div className="col-span-2 flex justify-center">
+                    {entry.rank === 1 ? <Crown className="w-6 h-6 text-yellow-400 drop-shadow-[0_0_10px_rgba(250,204,21,0.5)]" /> :
+                     entry.rank === 2 ? <Medal className="w-6 h-6 text-slate-300" /> :
+                     entry.rank === 3 ? <Medal className="w-6 h-6 text-amber-700" /> :
+                     <span className="text-xl font-display text-white/40">{entry.rank}</span>}
+                  </div>
+
+                  <div className="col-span-6 flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-black/40 border border-white/10 flex items-center justify-center font-display font-bold text-primary">
+                      {entry.playerName.charAt(0).toUpperCase()}
+                    </div>
+                    <span className={cn(
+                      "font-medium text-lg truncate",
+                      isCurrentPlayer ? "text-primary" : "text-white"
+                    )}>
+                      {entry.playerName}
+                      {isCurrentPlayer && <span className="ml-2 text-xs bg-primary text-black px-2 py-0.5 rounded-full align-middle">YOU</span>}
+                    </span>
+                  </div>
+
+                  <div className="col-span-4 text-right pr-4">
+                    <span className="font-display font-bold text-xl text-gold-gradient">
+                      {formatCurrency(entry.balance)}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+
+            {data?.entries.length === 0 && !isLoading && (
+              <div className="absolute inset-0 flex items-center justify-center text-white/40 font-display text-xl">
+                No high rollers yet. Be the first!
+              </div>
+            )}
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/pages/not-found.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+
+export default function NotFound() {
+  return (
+    <div className="min-h-screen flex items-center justify-center p-4 text-center">
+      <div className="space-y-6 glass-panel p-12 rounded-3xl max-w-md">
+        <h1 className="text-8xl font-display text-primary drop-shadow-lg">404</h1>
+        <h2 className="text-2xl font-medium text-white">Table Closed</h2>
+        <p className="text-white/60">The page you are looking for has been removed or doesn't exist in this casino.</p>
+        <div className="pt-6">
+          <Link href="/">
+            <Button size="lg" className="w-full">Return to Casino Floor</Button>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/layout/TopBar.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { useSessionStore } from "@/store/use-session-store";
+import { formatCurrency } from "@/lib/utils";
+import { LogOut, Trophy, Gamepad2 } from "lucide-react";
+import { Link, useLocation } from "wouter";
+
+export function TopBar() {
+  const { playerName, balance, logout } = useSessionStore();
+  const [location] = useLocation();
+
+  if (!playerName) return null;
+
+  return (
+    <header className="fixed top-0 w-full z-50 glass-panel border-b-0 border-t-0 rounded-none h-20 px-4 sm:px-8 flex items-center justify-between">
+      <div className="flex items-center gap-6">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="w-10 h-10 rounded-full bg-gold-gradient flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+            <Gamepad2 className="w-5 h-5 text-black" />
+          </div>
+          <h1 className="text-xl sm:text-2xl hidden sm:block">Gamestar</h1>
+        </Link>
+
+        <nav className="hidden md:flex items-center gap-2 ml-8">
+          <Link
+            href="/"
+            className={`px-4 py-2 rounded-lg font-medium transition-colors ${location === '/' ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white hover:bg-white/5'}`}
+          >
+            Home
+          </Link>
+          <Link
+            href="/singleplayer"
+            className={`px-4 py-2 rounded-lg font-medium transition-colors ${location === '/singleplayer' ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white hover:bg-white/5'}`}
+          >
+            Singleplayer
+          </Link>
+          <Link
+            href="/multiplayer"
+            className={`px-4 py-2 rounded-lg font-medium transition-colors ${location.startsWith('/multiplayer') ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white hover:bg-white/5'}`}
+          >
+            Multiplayer
+          </Link>
+          <Link
+            href="/leaderboard"
+            className={`px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 ${location === '/leaderboard' ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white hover:bg-white/5'}`}
+          >
+            <Trophy className="w-4 h-4" />
+            Leaderboard
+          </Link>
+        </nav>
+      </div>
+
+      <div className="flex items-center gap-4 sm:gap-6">
+        <div className="flex flex-col items-end">
+          <span className="text-xs text-white/50 font-medium uppercase tracking-wider">{playerName}</span>
+          <span className="text-gold-gradient font-display font-bold text-lg sm:text-xl">
+            {formatCurrency(balance)}
+          </span>
+        </div>
+
+        <button
+          onClick={logout}
+          className="p-2.5 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+          title="Cash Out"
+        >
+          <LogOut className="w-5 h-5" />
+        </button>
+      </div>
+    </header>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/game/RouletteTable.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { cn } from "@/lib/utils";
+import { TABLE_ROWS, getNumberColor, BetType, SelectedBet } from "@/lib/constants";
+import { motion } from "framer-motion";
+
+interface RouletteTableProps {
+  selectedBet: SelectedBet | null;
+  onSelectBet: (bet: SelectedBet) => void;
+  disabled?: boolean;
+}
+
+export function RouletteTable({ selectedBet, onSelectBet, disabled }: RouletteTableProps) {
+  const isSelected = (type: BetType, value?: string) => {
+    return selectedBet?.type === type && selectedBet?.value === value;
+  };
+
+  const handleBetClick = (type: BetType, value?: string) => {
+    if (disabled) return;
+    onSelectBet({ type, value });
+  };
+
+  const renderNumberCell = (num: number) => {
+    const color = getNumberColor(num);
+    const selected = isSelected('number', num.toString());
+
+    return (
+      <button
+        key={num}
+        onClick={() => handleBetClick('number', num.toString())}
+        disabled={disabled}
+        className={cn(
+          "relative flex items-center justify-center font-display font-bold text-lg sm:text-xl border border-white/20 transition-all duration-200 overflow-hidden",
+          color === 'red' && "bg-roulette-red hover:bg-roulette-red/80",
+          color === 'black' && "bg-roulette-black hover:bg-roulette-black/80",
+          selected && "ring-4 ring-primary ring-inset z-10 brightness-125 scale-[1.02] shadow-[0_0_15px_rgba(212,175,55,0.5)]",
+          disabled && "opacity-70 cursor-not-allowed"
+        )}
+      >
+        <span className={cn("relative z-10", selected ? "text-white" : "text-white/90")}>{num}</span>
+        {selected && (
+          <motion.div
+            layoutId="chip-indicator"
+            className="absolute inset-0 border-[3px] border-dashed border-primary/50 rounded-sm"
+          />
+        )}
+      </button>
+    );
+  };
+
+  return (
+    <div className="w-full max-w-5xl mx-auto overflow-x-auto pb-4">
+      <div className="min-w-[800px] bg-[#004b23] p-4 sm:p-8 rounded-3xl border-8 border-[#3a2000] shadow-[inset_0_0_50px_rgba(0,0,0,0.8),0_20px_50px_rgba(0,0,0,0.5)] relative">
+        <div className="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.85%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")' }}></div>
+
+        <div className="border-2 border-gold/40 p-2 relative z-10">
+          <div className="table-grid h-[240px] sm:h-[320px]">
+            <button
+              onClick={() => handleBetClick('number', '0')}
+              disabled={disabled}
+              className={cn(
+                "col-span-1 row-span-3 bg-roulette-green border border-white/20 flex items-center justify-center text-3xl font-display font-bold text-white hover:bg-roulette-green/80 transition-all rounded-l-full sm:rounded-l-3xl",
+                isSelected('number', '0') && "ring-4 ring-primary ring-inset z-10 brightness-125 shadow-[0_0_15px_rgba(212,175,55,0.5)]",
+                disabled && "opacity-70 cursor-not-allowed"
+              )}
+            >
+              0
+            </button>
+
+            <div className="col-span-12 row-span-3 grid grid-rows-3 grid-flow-col gap-[2px]">
+              {TABLE_ROWS.map((row) => row.map(renderNumberCell))}
+            </div>
+
+            <div className="col-span-1 row-span-2 border-r-0"></div>
+
+            <div className="col-span-12 row-span-2 grid grid-cols-6 grid-rows-1 gap-[2px] pt-[2px]">
+              {[
+                { type: 'low', label: '1 to 18' },
+                { type: 'even', label: 'EVEN' },
+                { type: 'red', label: 'RED', color: 'bg-roulette-red' },
+                { type: 'black', label: 'BLACK', color: 'bg-roulette-black' },
+                { type: 'odd', label: 'ODD' },
+                { type: 'high', label: '19 to 36' },
+              ].map((bet) => (
+                <button
+                  key={bet.type}
+                  onClick={() => handleBetClick(bet.type as BetType)}
+                  disabled={disabled}
+                  className={cn(
+                    "border border-white/20 font-display font-bold text-sm sm:text-base transition-all relative overflow-hidden",
+                    bet.color ? bet.color : "bg-transparent text-white hover:bg-white/10",
+                    bet.color && "text-white/90 hover:brightness-110",
+                    isSelected(bet.type as BetType) && "ring-4 ring-primary ring-inset z-10 brightness-125 shadow-[0_0_15px_rgba(212,175,55,0.5)]",
+                    disabled && "opacity-70 cursor-not-allowed"
+                  )}
+                >
+                  <span className="relative z-10">{bet.label}</span>
+                  {isSelected(bet.type as BetType) && (
+                    <motion.div
+                      layoutId="chip-indicator"
+                      className="absolute inset-0 border-[3px] border-dashed border-primary/50"
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/game/ChipSelector.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { CHIP_VALUES } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+
+interface ChipSelectorProps {
+  selectedAmount: number;
+  onSelectAmount: (amount: number) => void;
+  disabled?: boolean;
+}
+
+const CHIP_COLORS: Record<number, string> = {
+  1: "border-white bg-white text-black",
+  5: "border-red-500 bg-red-600 text-white",
+  10: "border-blue-500 bg-blue-600 text-white",
+  25: "border-green-500 bg-green-600 text-white",
+  50: "border-purple-500 bg-purple-600 text-white",
+  100: "border-black bg-zinc-900 text-white",
+  500: "border-yellow-500 bg-yellow-600 text-white",
+};
+
+export function ChipSelector({ selectedAmount, onSelectAmount, disabled }: ChipSelectorProps) {
+  return (
+    <div className="flex flex-wrap justify-center gap-3 sm:gap-4 p-4 sm:p-6 glass-panel rounded-3xl mx-auto w-fit max-w-full">
+      {CHIP_VALUES.map((val) => {
+        const isSelected = selectedAmount === val;
+        return (
+          <button
+            key={val}
+            onClick={() => onSelectAmount(val)}
+            disabled={disabled}
+            className={cn(
+              "relative rounded-full aspect-square w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center font-display font-black shadow-xl border-[4px] border-dashed transition-all",
+              CHIP_COLORS[val],
+              isSelected ? "scale-110 -translate-y-2 ring-4 ring-primary ring-offset-4 ring-offset-background" : "hover:-translate-y-1 opacity-80 hover:opacity-100",
+              disabled && "opacity-50 cursor-not-allowed transform-none hover:-translate-y-0"
+            )}
+          >
+            {val}
+            {isSelected && (
+              <motion.div
+                layoutId="active-chip"
+                className="absolute -inset-[8px] border-2 border-primary rounded-full"
+                initial={false}
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/game/SpinOverlay.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { motion, AnimatePresence } from "framer-motion";
+import type { SpinResult } from "@workspace/api-client-react/src/generated/api.schemas";
+import { formatCurrency } from "@/lib/utils";
+
+interface SpinOverlayProps {
+  isSpinning: boolean;
+  result: SpinResult | null;
+  onClose: () => void;
+}
+
+export function SpinOverlay({ isSpinning, result, onClose }: SpinOverlayProps) {
+  if (!isSpinning && !result) return null;
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        onClick={!isSpinning ? onClose : undefined}
+      >
+        {isSpinning ? (
+          <div className="flex flex-col items-center">
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+              className="w-32 h-32 sm:w-48 sm:h-48 rounded-full border-[12px] border-t-primary border-r-roulette-red border-b-primary border-l-roulette-black shadow-[0_0_50px_rgba(212,175,55,0.5)]"
+            />
+            <h2 className="mt-8 text-2xl sm:text-4xl font-display text-white animate-pulse">
+              No More Bets...
+            </h2>
+          </div>
+        ) : result ? (
+          <motion.div
+            initial={{ scale: 0.5, opacity: 0, y: 50 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            transition={{ type: "spring", bounce: 0.5 }}
+            className="glass-panel p-8 sm:p-12 rounded-3xl text-center max-w-md w-full relative overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="absolute inset-0 bg-gold-gradient opacity-10" />
+
+            <h3 className="text-xl text-white/70 mb-4 font-medium uppercase tracking-widest">Winning Number</h3>
+
+            <div className={`w-32 h-32 mx-auto rounded-full flex items-center justify-center text-6xl font-display font-black text-white shadow-2xl mb-8 border-4 border-white/20
+              ${result.color === 'red' ? 'bg-roulette-red' : result.color === 'black' ? 'bg-roulette-black' : 'bg-roulette-green'}
+            `}>
+              {result.number}
+            </div>
+
+            {result.win ? (
+              <div className="space-y-2">
+                <h2 className="text-4xl sm:text-5xl text-gold-gradient mb-2">You Won!</h2>
+                <p className="text-2xl text-white font-display">+{formatCurrency(result.payout)}</p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <h2 className="text-3xl sm:text-4xl text-white/50 mb-2">Dealer Wins</h2>
+                <p className="text-lg text-white/40">Better luck next spin</p>
+              </div>
+            )}
+
+            <button
+              onClick={onClose}
+              className="mt-10 px-8 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium transition-colors w-full"
+            >
+              Continue Playing
+            </button>
+          </motion.div>
+        ) : null}
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/ui/button.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+import { Slot } from "@radix-ui/react-slot"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "@/lib/utils"
+
+const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:scale-[0.98]",
+  {
+    variants: {
+      variant: {
+        default:
+          "bg-gold-gradient text-primary-foreground shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] hover:brightness-110",
+        destructive:
+          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+        outline:
+          "border-2 border-gold-gradient text-foreground hover:bg-white/5",
+        secondary:
+          "bg-secondary text-secondary-foreground shadow-sm border border-white/5 hover:bg-secondary/80",
+        ghost: "hover:bg-white/10 text-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
+        chip: "rounded-full aspect-square p-0 border-[4px] font-display font-bold shadow-lg flex items-center justify-center transition-transform hover:-translate-y-1",
+      },
+      size: {
+        default: "h-11 px-6 py-2",
+        sm: "h-9 rounded-lg px-4 text-xs",
+        lg: "h-14 rounded-2xl px-10 text-lg",
+        icon: "h-11 w-11",
+        chip: "h-14 w-14 sm:h-16 sm:w-16 text-sm sm:text-base",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean
+}
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
+    const Comp = asChild ? Slot : "button"
+    return (
+      <Comp
+        className={cn(buttonVariants({ variant, size, className }))}
+        ref={ref}
+        {...props}
+      />
+    )
+  }
+)
+Button.displayName = "Button"
+
+export { Button, buttonVariants }
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/ui/input.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+import { cn } from "@/lib/utils"
+
+const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
+  ({ className, type, ...props }, ref) => {
+    return (
+      <input
+        type={type}
+        className={cn(
+          "flex h-14 w-full rounded-xl border border-white/10 bg-black/40 px-4 py-2 text-base shadow-inner transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50 font-sans",
+          className
+        )}
+        ref={ref}
+        {...props}
+      />
+    )
+  }
+)
+Input.displayName = "Input"
+
+export { Input }
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/ui/toast.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+import * as ToastPrimitives from "@radix-ui/react-toast"
+import { cva, type VariantProps } from "class-variance-authority"
+import { X } from "lucide-react"
+import { cn } from "@/lib/utils"
+
+const ToastProvider = ToastPrimitives.Provider
+
+const ToastViewport = React.forwardRef<
+  React.ElementRef<typeof ToastPrimitives.Viewport>,
+  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Viewport>
+>(({ className, ...props }, ref) => (
+  <ToastPrimitives.Viewport
+    ref={ref}
+    className={cn(
+      "fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]",
+      className
+    )}
+    {...props}
+  />
+))
+ToastViewport.displayName = ToastPrimitives.Viewport.displayName
+
+const toastVariants = cva(
+  "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
+  {
+    variants: {
+      variant: {
+        default: "border bg-background text-foreground",
+        destructive:
+          "destructive group border-destructive bg-destructive text-destructive-foreground",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+const Toast = React.forwardRef<
+  React.ElementRef<typeof ToastPrimitives.Root>,
+  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Root> &
+    VariantProps<typeof toastVariants>
+>(({ className, variant, ...props }, ref) => {
+  return (
+    <ToastPrimitives.Root
+      ref={ref}
+      className={cn(toastVariants({ variant }), className)}
+      {...props}
+    />
+  )
+})
+Toast.displayName = ToastPrimitives.Root.displayName
+
+const ToastAction = React.forwardRef<
+  React.ElementRef<typeof ToastPrimitives.Action>,
+  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Action>
+>(({ className, ...props }, ref) => (
+  <ToastPrimitives.Action
+    ref={ref}
+    className={cn(
+      "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
+      className
+    )}
+    {...props}
+  />
+))
+ToastAction.displayName = ToastPrimitives.Action.displayName
+
+const ToastClose = React.forwardRef<
+  React.ElementRef<typeof ToastPrimitives.Close>,
+  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Close>
+>(({ className, ...props }, ref) => (
+  <ToastPrimitives.Close
+    ref={ref}
+    className={cn(
+      "absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
+      className
+    )}
+    toast-close=""
+    {...props}
+  >
+    <X className="h-4 w-4" />
+  </ToastPrimitives.Close>
+))
+ToastClose.displayName = ToastPrimitives.Close.displayName
+
+const ToastTitle = React.forwardRef<
+  React.ElementRef<typeof ToastPrimitives.Title>,
+  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Title>
+>(({ className, ...props }, ref) => (
+  <ToastPrimitives.Title
+    ref={ref}
+    className={cn("text-sm font-semibold", className)}
+    {...props}
+  />
+))
+ToastTitle.displayName = ToastPrimitives.Title.displayName
+
+const ToastDescription = React.forwardRef<
+  React.ElementRef<typeof ToastPrimitives.Description>,
+  React.ComponentPropsWithoutRef<typeof ToastPrimitives.Description>
+>(({ className, ...props }, ref) => (
+  <ToastPrimitives.Description
+    ref={ref}
+    className={cn("text-sm opacity-90", className)}
+    {...props}
+  />
+))
+ToastDescription.displayName = ToastPrimitives.Description.displayName
+
+type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>
+type ToastActionElement = React.ReactElement<typeof ToastAction>
+
+export {
+  type ToastProps,
+  type ToastActionElement,
+  ToastProvider,
+  ToastViewport,
+  Toast,
+  ToastTitle,
+  ToastDescription,
+  ToastClose,
+  ToastAction,
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/ui/toaster.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import { useToast } from "@/hooks/use-toast"
+import {
+  Toast,
+  ToastClose,
+  ToastDescription,
+  ToastProvider,
+  ToastTitle,
+  ToastViewport,
+} from "@/components/ui/toast"
+
+export function Toaster() {
+  const { toasts } = useToast()
+
+  return (
+    <ToastProvider>
+      {toasts.map(function ({ id, title, description, action, ...props }) {
+        return (
+          <Toast key={id} {...props}>
+            <div className="grid gap-1">
+              {title && <ToastTitle>{title}</ToastTitle>}
+              {description && (
+                <ToastDescription>{description}</ToastDescription>
+              )}
+            </div>
+            {action}
+            <ToastClose />
+          </Toast>
+        )
+      })}
+      <ToastViewport />
+    </ToastProvider>
+  )
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/ui/tooltip.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+import * as TooltipPrimitive from "@radix-ui/react-tooltip"
+import { cn } from "@/lib/utils"
+
+const TooltipProvider = TooltipPrimitive.Provider
+const Tooltip = TooltipPrimitive.Root
+const TooltipTrigger = TooltipPrimitive.Trigger
+
+const TooltipContent = React.forwardRef<
+  React.ElementRef<typeof TooltipPrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Content>
+>(({ className, sideOffset = 4, ...props }, ref) => (
+  <TooltipPrimitive.Portal>
+    <TooltipPrimitive.Content
+      ref={ref}
+      sideOffset={sideOffset}
+      className={cn(
+        "z-50 overflow-hidden rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-tooltip-content-transform-origin]",
+        className
+      )}
+      {...props}
+    />
+  </TooltipPrimitive.Portal>
+))
+TooltipContent.displayName = TooltipPrimitive.Content.displayName
+
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/ui/badge.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "@/lib/utils"
+
+const badgeVariants = cva(
+  "whitespace-nowrap inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 hover-elevate",
+  {
+    variants: {
+      variant: {
+        default: "border-transparent bg-primary text-primary-foreground shadow-xs",
+        secondary: "border-transparent bg-secondary text-secondary-foreground",
+        destructive: "border-transparent bg-destructive text-destructive-foreground shadow-xs",
+        outline: "text-foreground border [border-color:var(--badge-outline)]",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+export interface BadgeProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof badgeVariants> {}
+
+function Badge({ className, variant, ...props }: BadgeProps) {
+  return (
+    <div className={cn(badgeVariants({ variant }), className)} {...props} />
+  )
+}
+
+export { Badge, badgeVariants }
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/ui/card.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+import { cn } from "@/lib/utils"
+
+const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("rounded-xl border bg-card text-card-foreground shadow", className)} {...props} />
+  )
+)
+Card.displayName = "Card"
+
+const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("flex flex-col space-y-1.5 p-6", className)} {...props} />
+  )
+)
+CardHeader.displayName = "CardHeader"
+
+const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("font-semibold leading-none tracking-tight", className)} {...props} />
+  )
+)
+CardTitle.displayName = "CardTitle"
+
+const CardDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("text-sm text-muted-foreground", className)} {...props} />
+  )
+)
+CardDescription.displayName = "CardDescription"
+
+const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("p-6 pt-0", className)} {...props} />
+  )
+)
+CardContent.displayName = "CardContent"
+
+const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("flex items-center p-6 pt-0", className)} {...props} />
+  )
+)
+CardFooter.displayName = "CardFooter"
+
+export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/ui/dialog.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+import * as DialogPrimitive from "@radix-ui/react-dialog"
+import { X } from "lucide-react"
+import { cn } from "@/lib/utils"
+
+const Dialog = DialogPrimitive.Root
+const DialogTrigger = DialogPrimitive.Trigger
+const DialogPortal = DialogPrimitive.Portal
+const DialogClose = DialogPrimitive.Close
+
+const DialogOverlay = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Overlay>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Overlay
+    ref={ref}
+    className={cn(
+      "fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      className
+    )}
+    {...props}
+  />
+))
+DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
+
+const DialogContent = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
+>(({ className, children, ...props }, ref) => (
+  <DialogPortal>
+    <DialogOverlay />
+    <DialogPrimitive.Content
+      ref={ref}
+      className={cn(
+        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
+        className
+      )}
+      {...props}
+    >
+      {children}
+      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+        <X className="h-4 w-4" />
+        <span className="sr-only">Close</span>
+      </DialogPrimitive.Close>
+    </DialogPrimitive.Content>
+  </DialogPortal>
+))
+DialogContent.displayName = DialogPrimitive.Content.displayName
+
+const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+  <div className={cn("flex flex-col space-y-1.5 text-center sm:text-left", className)} {...props} />
+)
+DialogHeader.displayName = "DialogHeader"
+
+const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+  <div className={cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className)} {...props} />
+)
+DialogFooter.displayName = "DialogFooter"
+
+const DialogTitle = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Title>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Title
+    ref={ref}
+    className={cn("text-lg font-semibold leading-none tracking-tight", className)}
+    {...props}
+  />
+))
+DialogTitle.displayName = DialogPrimitive.Title.displayName
+
+const DialogDescription = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Description>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Description
+    ref={ref}
+    className={cn("text-sm text-muted-foreground", className)}
+    {...props}
+  />
+))
+DialogDescription.displayName = DialogPrimitive.Description.displayName
+
+export {
+  Dialog, DialogPortal, DialogOverlay, DialogTrigger, DialogClose,
+  DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription,
+}
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/ui/label.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+import * as LabelPrimitive from "@radix-ui/react-label"
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "@/lib/utils"
+
+const labelVariants = cva(
+  "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+)
+
+const Label = React.forwardRef<
+  React.ElementRef<typeof LabelPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root> &
+    VariantProps<typeof labelVariants>
+>(({ className, ...props }, ref) => (
+  <LabelPrimitive.Root
+    ref={ref}
+    className={cn(labelVariants(), className)}
+    {...props}
+  />
+))
+Label.displayName = LabelPrimitive.Root.displayName
+
+export { Label }
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/roulette/src/components/ui/separator.tsx
+════════════════════════════════════════════════════════════════════════════════
+
+import * as React from "react"
+import * as SeparatorPrimitive from "@radix-ui/react-separator"
+import { cn } from "@/lib/utils"
+
+const Separator = React.forwardRef<
+  React.ElementRef<typeof SeparatorPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof SeparatorPrimitive.Root>
+>(
+  ({ className, orientation = "horizontal", decorative = true, ...props }, ref) => (
+    <SeparatorPrimitive.Root
+      ref={ref}
+      decorative={decorative}
+      orientation={orientation}
+      className={cn(
+        "shrink-0 bg-border",
+        orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]",
+        className
+      )}
+      {...props}
+    />
+  )
+)
+Separator.displayName = SeparatorPrimitive.Root.displayName
+
+export { Separator }
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/api-server/src/index.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import app from "./app";
+import { logger } from "./lib/logger";
+
+const rawPort = process.env["PORT"];
+
+if (!rawPort) {
+  throw new Error(
+    "PORT environment variable is required but was not provided.",
+  );
+}
+
+const port = Number(rawPort);
+
+if (Number.isNaN(port) || port <= 0) {
+  throw new Error(`Invalid PORT value: "${rawPort}"`);
+}
+
+app.listen(port, (err) => {
+  if (err) {
+    logger.error({ err }, "Error listening on port");
+    process.exit(1);
+  }
+
+  logger.info({ port }, "Server listening");
+});
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/api-server/src/app.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import express, { type Express } from "express";
+import cors from "cors";
+import pinoHttp from "pino-http";
+import router from "./routes";
+import { logger } from "./lib/logger";
+
+const app: Express = express();
+
+app.use(
+  pinoHttp({
+    logger,
+    serializers: {
+      req(req) {
+        return {
+          id: req.id,
+          method: req.method,
+          url: req.url?.split("?")[0],
+        };
+      },
+      res(res) {
+        return {
+          statusCode: res.statusCode,
+        };
+      },
+    },
+  }),
+);
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use("/api", router);
+
+export default app;
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/api-server/src/lib/logger.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import pino from "pino";
+
+const isProduction = process.env.NODE_ENV === "production";
+
+export const logger = pino({
+  level: process.env.LOG_LEVEL ?? "info",
+  redact: [
+    "req.headers.authorization",
+    "req.headers.cookie",
+    "res.headers['set-cookie']",
+  ],
+  ...(isProduction
+    ? {}
+    : {
+        transport: {
+          target: "pino-pretty",
+          options: { colorize: true },
+        },
+      }),
+});
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/api-server/src/routes/index.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import { Router, type IRouter } from "express";
+import healthRouter from "./health";
+import rouletteRouter from "./roulette";
+import roomsRouter from "./rooms";
+
+const router: IRouter = Router();
+
+router.use(healthRouter);
+router.use("/roulette/room", roomsRouter);  // rooms BEFORE roulette to avoid prefix conflict
+router.use("/roulette", rouletteRouter);
+
+export default router;
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/api-server/src/routes/health.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import { Router, type IRouter } from "express";
+import { HealthCheckResponse } from "@workspace/api-zod";
+
+const router: IRouter = Router();
+
+router.get("/healthz", (_req, res) => {
+  const data = HealthCheckResponse.parse({ status: "ok" });
+  res.json(data);
+});
+
+export default router;
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/api-server/src/routes/roulette.ts   (Singleplayer + Leaderboard)
+════════════════════════════════════════════════════════════════════════════════
+
+import { Router, type IRouter } from "express";
+import { eq, desc } from "drizzle-orm";
+import { db, sessionsTable, spinsTable } from "@workspace/db";
+import { randomUUID } from "crypto";
+import {
+  RouletteSpinBody,
+  CreateSessionBody,
+} from "@workspace/api-zod";
+
+const router: IRouter = Router();
+
+const RED_NUMBERS = new Set([
+  1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36,
+]);
+
+function getColor(n: number): "red" | "black" | "green" {
+  if (n === 0) return "green";
+  return RED_NUMBERS.has(n) ? "red" : "black";
+}
+
+function computePayout(
+  betType: string,
+  betValue: string | undefined,
+  betAmount: number,
+  result: number
+): { win: boolean; payout: number } {
+  const color = getColor(result);
+
+  switch (betType) {
+    case "number": {
+      const num = parseInt(betValue ?? "-1", 10);
+      if (result === num) {
+        return { win: true, payout: betAmount * 35 };
+      }
+      return { win: false, payout: -betAmount };
+    }
+    case "red":
+      if (color === "red") return { win: true, payout: betAmount };
+      return { win: false, payout: -betAmount };
+    case "black":
+      if (color === "black") return { win: true, payout: betAmount };
+      return { win: false, payout: -betAmount };
+    case "green":
+      if (color === "green") return { win: true, payout: betAmount * 17 };
+      return { win: false, payout: -betAmount };
+    case "odd":
+      if (result !== 0 && result % 2 !== 0) return { win: true, payout: betAmount };
+      return { win: false, payout: -betAmount };
+    case "even":
+      if (result !== 0 && result % 2 === 0) return { win: true, payout: betAmount };
+      return { win: false, payout: -betAmount };
+    case "low":
+      if (result >= 1 && result <= 18) return { win: true, payout: betAmount };
+      return { win: false, payout: -betAmount };
+    case "high":
+      if (result >= 19 && result <= 36) return { win: true, payout: betAmount };
+      return { win: false, payout: -betAmount };
+    default:
+      return { win: false, payout: -betAmount };
+  }
+}
+
+// POST /api/roulette/session — create player session (1000 chips starting balance)
+router.post("/session", async (req, res) => {
+  const parsed = CreateSessionBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid request" });
+    return;
+  }
+
+  const { playerName } = parsed.data;
+  const sessionId = randomUUID();
+
+  const [session] = await db
+    .insert(sessionsTable)
+    .values({ sessionId, playerName, balance: 1000 })
+    .returning();
+
+  res.json({
+    sessionId: session.sessionId,
+    playerName: session.playerName,
+    balance: session.balance,
+  });
+});
+
+// POST /api/roulette/spin — singleplayer spin
+router.post("/spin", async (req, res) => {
+  const parsed = RouletteSpinBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid request" });
+    return;
+  }
+
+  const { sessionId, betType, betValue, betAmount } = parsed.data;
+
+  const [session] = await db
+    .select()
+    .from(sessionsTable)
+    .where(eq(sessionsTable.sessionId, sessionId))
+    .limit(1);
+
+  if (!session) {
+    res.status(404).json({ error: "Session not found" });
+    return;
+  }
+
+  if (session.balance < betAmount) {
+    res.status(400).json({ error: "Insufficient balance" });
+    return;
+  }
+
+  const result = Math.floor(Math.random() * 37);
+  const color = getColor(result);
+  const { win, payout } = computePayout(betType, betValue, betAmount, result);
+
+  const newBalance = session.balance + payout;
+
+  await db
+    .update(sessionsTable)
+    .set({ balance: newBalance, updatedAt: new Date() })
+    .where(eq(sessionsTable.sessionId, sessionId));
+
+  await db.insert(spinsTable).values({
+    sessionId,
+    betType,
+    betValue: betValue ?? null,
+    betAmount,
+    result,
+    win: win ? 1 : 0,
+    payout,
+  });
+
+  res.json({ number: result, color, win, payout, newBalance });
+});
+
+// GET /api/roulette/leaderboard
+router.get("/leaderboard", async (_req, res) => {
+  const sessions = await db
+    .select({
+      playerName: sessionsTable.playerName,
+      balance: sessionsTable.balance,
+    })
+    .from(sessionsTable)
+    .orderBy(desc(sessionsTable.balance))
+    .limit(10);
+
+  const entries = sessions.map((s, i) => ({
+    rank: i + 1,
+    playerName: s.playerName,
+    balance: s.balance,
+  }));
+
+  res.json({ entries });
+});
+
+export default router;
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: artifacts/api-server/src/routes/rooms.ts   (Multiplayer)
+════════════════════════════════════════════════════════════════════════════════
+
+import { Router, type IRouter } from "express";
+import { eq, and } from "drizzle-orm";
+import {
+  db,
+  sessionsTable,
+  roomsTable,
+  roomBetsTable,
+  type RoomPlayerRecord,
+} from "@workspace/db";
+import {
+  CreateRoomBody,
+  JoinRoomBody,
+  PlaceRoomBetBody,
+  SpinRoomBody,
+} from "@workspace/api-zod";
+import { randomBytes } from "crypto";
+
+const router: IRouter = Router();
+
+const RED_NUMBERS = new Set([
+  1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36,
+]);
+
+function getColor(n: number): "red" | "black" | "green" {
+  if (n === 0) return "green";
+  return RED_NUMBERS.has(n) ? "red" : "black";
+}
+
+function computePayout(
+  betType: string,
+  betValue: string | undefined | null,
+  betAmount: number,
+  result: number
+): { win: boolean; payout: number } {
+  const color = getColor(result);
+  switch (betType) {
+    case "number": {
+      const num = parseInt(betValue ?? "-1", 10);
+      if (result === num) return { win: true, payout: betAmount * 35 };
+      return { win: false, payout: -betAmount };
+    }
+    case "red":
+      return color === "red"
+        ? { win: true, payout: betAmount }
+        : { win: false, payout: -betAmount };
+    case "black":
+      return color === "black"
+        ? { win: true, payout: betAmount }
+        : { win: false, payout: -betAmount };
+    case "green":
+      return color === "green"
+        ? { win: true, payout: betAmount * 17 }
+        : { win: false, payout: -betAmount };
+    case "odd":
+      return result !== 0 && result % 2 !== 0
+        ? { win: true, payout: betAmount }
+        : { win: false, payout: -betAmount };
+    case "even":
+      return result !== 0 && result % 2 === 0
+        ? { win: true, payout: betAmount }
+        : { win: false, payout: -betAmount };
+    case "low":
+      return result >= 1 && result <= 18
+        ? { win: true, payout: betAmount }
+        : { win: false, payout: -betAmount };
+    case "high":
+      return result >= 19 && result <= 36
+        ? { win: true, payout: betAmount }
+        : { win: false, payout: -betAmount };
+    default:
+      return { win: false, payout: -betAmount };
+  }
+}
+
+function generateRoomCode(): string {
+  return randomBytes(3).toString("hex").toUpperCase();
+}
+
+async function getRoomWithPlayers(roomCode: string, callerSessionId?: string) {
+  const [room] = await db
+    .select()
+    .from(roomsTable)
+    .where(eq(roomsTable.roomCode, roomCode))
+    .limit(1);
+
+  if (!room) return null;
+
+  const players = room.players as RoomPlayerRecord[];
+
+  const bets = await db
+    .select()
+    .from(roomBetsTable)
+    .where(
+      and(
+        eq(roomBetsTable.roomCode, roomCode),
+        eq(roomBetsTable.round, room.round)
+      )
+    );
+
+  const betSessionIds = new Set(bets.map((b) => b.sessionId));
+
+  const sessionIds = players.map((p) => p.sessionId);
+  const sessions = sessionIds.length > 0
+    ? await db.select().from(sessionsTable)
+    : [];
+
+  const balanceMap = new Map(sessions.map((s) => [s.sessionId, s.balance]));
+
+  return {
+    roomCode: room.roomCode,
+    status: room.status as "waiting" | "spinning" | "result",
+    round: room.round,
+    lastSpinNumber: room.lastSpinNumber ?? undefined,
+    lastSpinColor: room.lastSpinColor ?? undefined,
+    players: players.map((p) => ({
+      sessionId: p.sessionId,
+      playerName: p.playerName,
+      balance: balanceMap.get(p.sessionId) ?? 1000,
+      isHost: p.sessionId === room.hostSessionId,
+      betPlaced: betSessionIds.has(p.sessionId),
+      lastPayout: undefined as number | undefined,
+    })),
+  };
+}
+
+// POST /api/roulette/room — create a room
+router.post("/", async (req, res) => {
+  const parsed = CreateRoomBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid request" });
+    return;
+  }
+
+  const { sessionId } = parsed.data;
+
+  const [session] = await db
+    .select()
+    .from(sessionsTable)
+    .where(eq(sessionsTable.sessionId, sessionId))
+    .limit(1);
+
+  if (!session) {
+    res.status(404).json({ error: "Session not found" });
+    return;
+  }
+
+  const roomCode = generateRoomCode();
+  const player: RoomPlayerRecord = {
+    sessionId: session.sessionId,
+    playerName: session.playerName,
+    isHost: true,
+    joinedAt: new Date().toISOString(),
+  };
+
+  await db.insert(roomsTable).values({
+    roomCode,
+    hostSessionId: sessionId,
+    status: "waiting",
+    round: 1,
+    players: [player],
+  });
+
+  const room = await getRoomWithPlayers(roomCode);
+  res.json(room);
+});
+
+// GET /api/roulette/room/:roomCode — get room state (polled every 2s by frontend)
+router.get("/:roomCode", async (req, res) => {
+  const { roomCode } = req.params;
+  const { sessionId } = req.query as { sessionId?: string };
+
+  const room = await getRoomWithPlayers(roomCode, sessionId);
+  if (!room) {
+    res.status(404).json({ error: "Room not found" });
+    return;
+  }
+
+  res.json(room);
+});
+
+// POST /api/roulette/room/:roomCode/join — join a room
+router.post("/:roomCode/join", async (req, res) => {
+  const { roomCode } = req.params;
+  const parsed = JoinRoomBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid request" });
+    return;
+  }
+
+  const { sessionId } = parsed.data;
+
+  const [session] = await db
+    .select()
+    .from(sessionsTable)
+    .where(eq(sessionsTable.sessionId, sessionId))
+    .limit(1);
+
+  if (!session) {
+    res.status(404).json({ error: "Session not found" });
+    return;
+  }
+
+  const [room] = await db
+    .select()
+    .from(roomsTable)
+    .where(eq(roomsTable.roomCode, roomCode))
+    .limit(1);
+
+  if (!room) {
+    res.status(404).json({ error: "Room not found" });
+    return;
+  }
+
+  const existingPlayers = room.players as RoomPlayerRecord[];
+  const alreadyIn = existingPlayers.find((p) => p.sessionId === sessionId);
+
+  if (!alreadyIn) {
+    if (existingPlayers.length >= 8) {
+      res.status(400).json({ error: "Room is full" });
+      return;
+    }
+    const newPlayer: RoomPlayerRecord = {
+      sessionId: session.sessionId,
+      playerName: session.playerName,
+      isHost: false,
+      joinedAt: new Date().toISOString(),
+    };
+    const updatedPlayers = [...existingPlayers, newPlayer];
+    await db
+      .update(roomsTable)
+      .set({ players: updatedPlayers, updatedAt: new Date() })
+      .where(eq(roomsTable.roomCode, roomCode));
+  }
+
+  const updatedRoom = await getRoomWithPlayers(roomCode);
+  res.json(updatedRoom);
+});
+
+// POST /api/roulette/room/:roomCode/bet — place a bet
+router.post("/:roomCode/bet", async (req, res) => {
+  const { roomCode } = req.params;
+  const parsed = PlaceRoomBetBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid request" });
+    return;
+  }
+
+  const { sessionId, betType, betValue, betAmount } = parsed.data;
+
+  const [room] = await db
+    .select()
+    .from(roomsTable)
+    .where(eq(roomsTable.roomCode, roomCode))
+    .limit(1);
+
+  if (!room) {
+    res.status(404).json({ error: "Room not found" });
+    return;
+  }
+
+  if (room.status !== "waiting") {
+    res.status(400).json({ error: "Cannot bet now" });
+    return;
+  }
+
+  const [session] = await db
+    .select()
+    .from(sessionsTable)
+    .where(eq(sessionsTable.sessionId, sessionId))
+    .limit(1);
+
+  if (!session) {
+    res.status(404).json({ error: "Session not found" });
+    return;
+  }
+
+  if (session.balance < betAmount) {
+    res.status(400).json({ error: "Insufficient balance" });
+    return;
+  }
+
+  await db
+    .delete(roomBetsTable)
+    .where(
+      and(
+        eq(roomBetsTable.roomCode, roomCode),
+        eq(roomBetsTable.round, room.round),
+        eq(roomBetsTable.sessionId, sessionId)
+      )
+    );
+
+  await db.insert(roomBetsTable).values({
+    roomCode,
+    round: room.round,
+    sessionId,
+    betType,
+    betValue: betValue ?? null,
+    betAmount,
+  });
+
+  res.json({ success: true, betPlaced: true });
+});
+
+// POST /api/roulette/room/:roomCode/spin — host-only spin, resets to waiting after 5s
+router.post("/:roomCode/spin", async (req, res) => {
+  const { roomCode } = req.params;
+  const parsed = SpinRoomBody.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Invalid request" });
+    return;
+  }
+
+  const { sessionId } = parsed.data;
+
+  const [room] = await db
+    .select()
+    .from(roomsTable)
+    .where(eq(roomsTable.roomCode, roomCode))
+    .limit(1);
+
+  if (!room) {
+    res.status(404).json({ error: "Room not found" });
+    return;
+  }
+
+  if (room.hostSessionId !== sessionId) {
+    res.status(403).json({ error: "Only the host can spin" });
+    return;
+  }
+
+  if (room.status !== "waiting") {
+    res.status(400).json({ error: "Cannot spin now" });
+    return;
+  }
+
+  const spinNumber = Math.floor(Math.random() * 37);
+  const spinColor = getColor(spinNumber);
+
+  const bets = await db
+    .select()
+    .from(roomBetsTable)
+    .where(
+      and(
+        eq(roomBetsTable.roomCode, roomCode),
+        eq(roomBetsTable.round, room.round)
+      )
+    );
+
+  const playerResults = [];
+
+  for (const bet of bets) {
+    const { win, payout } = computePayout(
+      bet.betType,
+      bet.betValue,
+      bet.betAmount,
+      spinNumber
+    );
+
+    const [sess] = await db
+      .select()
+      .from(sessionsTable)
+      .where(eq(sessionsTable.sessionId, bet.sessionId))
+      .limit(1);
+
+    if (sess) {
+      const newBalance = sess.balance + payout;
+      await db
+        .update(sessionsTable)
+        .set({ balance: newBalance, updatedAt: new Date() })
+        .where(eq(sessionsTable.sessionId, bet.sessionId));
+
+      await db
+        .update(roomBetsTable)
+        .set({ win: win ? 1 : 0, payout })
+        .where(eq(roomBetsTable.id, bet.id));
+
+      playerResults.push({
+        sessionId: bet.sessionId,
+        playerName: sess.playerName,
+        win,
+        payout,
+        newBalance,
+      });
+    }
+  }
+
+  await db
+    .update(roomsTable)
+    .set({
+      status: "result",
+      lastSpinNumber: spinNumber,
+      lastSpinColor: spinColor,
+      updatedAt: new Date(),
+    })
+    .where(eq(roomsTable.roomCode, roomCode));
+
+  // Auto-reset to waiting after 5 seconds
+  setTimeout(async () => {
+    await db
+      .update(roomsTable)
+      .set({
+        status: "waiting",
+        round: room.round + 1,
+        updatedAt: new Date(),
+      })
+      .where(eq(roomsTable.roomCode, roomCode));
+  }, 5000);
+
+  const updatedRoom = await getRoomWithPlayers(roomCode);
+
+  res.json({
+    number: spinNumber,
+    color: spinColor,
+    playerResults,
+    room: updatedRoom,
+  });
+});
+
+export default router;
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: lib/db/src/schema/roulette.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import { pgTable, text, integer, timestamp, serial } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod/v4";
+
+export const sessionsTable = pgTable("roulette_sessions", {
+  id: serial("id").primaryKey(),
+  sessionId: text("session_id").notNull().unique(),
+  playerName: text("player_name").notNull(),
+  balance: integer("balance").notNull().default(1000),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertSessionSchema = createInsertSchema(sessionsTable).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export type InsertSession = z.infer<typeof insertSessionSchema>;
+export type Session = typeof sessionsTable.$inferSelect;
+
+export const spinsTable = pgTable("roulette_spins", {
+  id: serial("id").primaryKey(),
+  sessionId: text("session_id").notNull(),
+  betType: text("bet_type").notNull(),
+  betValue: text("bet_value"),
+  betAmount: integer("bet_amount").notNull(),
+  result: integer("result").notNull(),
+  win: integer("win").notNull().default(0),
+  payout: integer("payout").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertSpinSchema = createInsertSchema(spinsTable).omit({
+  id: true,
+  createdAt: true,
+});
+export type InsertSpin = z.infer<typeof insertSpinSchema>;
+export type Spin = typeof spinsTable.$inferSelect;
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: lib/db/src/schema/rooms.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import { pgTable, text, integer, timestamp, serial, jsonb } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod/v4";
+
+export interface StoredBet {
+  betType: string;
+  betValue?: string;
+  betAmount: number;
+}
+
+export interface RoomPlayerRecord {
+  sessionId: string;
+  playerName: string;
+  isHost: boolean;
+  joinedAt: string;
+}
+
+export const roomsTable = pgTable("roulette_rooms", {
+  id: serial("id").primaryKey(),
+  roomCode: text("room_code").notNull().unique(),
+  hostSessionId: text("host_session_id").notNull(),
+  status: text("status").notNull().default("waiting"), // waiting | spinning | result
+  round: integer("round").notNull().default(1),
+  lastSpinNumber: integer("last_spin_number"),
+  lastSpinColor: text("last_spin_color"),
+  players: jsonb("players").$type<RoomPlayerRecord[]>().notNull().default([]),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertRoomSchema = createInsertSchema(roomsTable).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+export type InsertRoom = z.infer<typeof insertRoomSchema>;
+export type RoomRecord = typeof roomsTable.$inferSelect;
+
+export const roomBetsTable = pgTable("roulette_room_bets", {
+  id: serial("id").primaryKey(),
+  roomCode: text("room_code").notNull(),
+  round: integer("round").notNull(),
+  sessionId: text("session_id").notNull(),
+  betType: text("bet_type").notNull(),
+  betValue: text("bet_value"),
+  betAmount: integer("bet_amount").notNull(),
+  win: integer("win"),
+  payout: integer("payout"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertRoomBetSchema = createInsertSchema(roomBetsTable).omit({
+  id: true,
+  createdAt: true,
+});
+export type InsertRoomBet = z.infer<typeof insertRoomBetSchema>;
+export type RoomBet = typeof roomBetsTable.$inferSelect;
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: lib/db/src/schema/index.ts
+════════════════════════════════════════════════════════════════════════════════
+
+export * from "./roulette";
+export * from "./rooms";
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: lib/db/src/index.ts
+════════════════════════════════════════════════════════════════════════════════
+
+import { drizzle } from "drizzle-orm/node-postgres";
+import pg from "pg";
+import * as schema from "./schema";
+
+const { Pool } = pg;
+
+if (!process.env.DATABASE_URL) {
+  throw new Error(
+    "DATABASE_URL must be set. Did you forget to provision a database?",
+  );
+}
+
+export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+export const db = drizzle(pool, { schema });
+
+export * from "./schema";
+
+
+════════════════════════════════════════════════════════════════════════════════
+FILE: lib/api-spec/openapi.yaml
+════════════════════════════════════════════════════════════════════════════════
+
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: roulette
+    description: Roulette game operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /roulette/session:
+    post:
+      operationId: createSession
+      tags: [roulette]
+      summary: Create a player session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSessionBody"
+      responses:
+        "200":
+          description: Session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+
+  /roulette/spin:
+    post:
+      operationId: rouletteSpin
+      tags: [roulette]
+      summary: Singleplayer spin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SpinRequest"
+      responses:
+        "200":
+          description: Spin result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SpinResult"
+
+  /roulette/leaderboard:
+    get:
+      operationId: rouletteLeaderboard
+      tags: [roulette]
+      summary: Get leaderboard
+      responses:
+        "200":
+          description: Leaderboard
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Leaderboard"
+
+  /roulette/room:
+    post:
+      operationId: createRoom
+      tags: [roulette]
+      summary: Create a multiplayer room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRoomBody"
+      responses:
+        "200":
+          description: Room created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+
+  /roulette/room/{roomCode}:
+    get:
+      operationId: getRoom
+      tags: [roulette]
+      summary: Get room state
+      parameters:
+        - name: roomCode
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: sessionId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Room state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+
+  /roulette/room/{roomCode}/join:
+    post:
+      operationId: joinRoom
+      tags: [roulette]
+      summary: Join a multiplayer room
+      parameters:
+        - name: roomCode
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JoinRoomBody"
+      responses:
+        "200":
+          description: Joined room
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+
+  /roulette/room/{roomCode}/bet:
+    post:
+      operationId: placeRoomBet
+      tags: [roulette]
+      summary: Place a bet in a multiplayer room
+      parameters:
+        - name: roomCode
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoomBetBody"
+      responses:
+        "200":
+          description: Bet placed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoomBetResponse"
+
+  /roulette/room/{roomCode}/spin:
+    post:
+      operationId: spinRoom
+      tags: [roulette]
+      summary: Spin the wheel in a multiplayer room (host only)
+      parameters:
+        - name: roomCode
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SpinRoomBody"
+      responses:
+        "200":
+          description: Spin result for all players
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RoomSpinResult"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    CreateSessionBody:
+      type: object
+      properties:
+        playerName:
+          type: string
+      required: [playerName]
+
+    Session:
+      type: object
+      properties:
+        sessionId:
+          type: string
+        playerName:
+          type: string
+        balance:
+          type: integer
+      required: [sessionId, playerName, balance]
+
+    SpinRequest:
+      type: object
+      properties:
+        sessionId:
+          type: string
+        betType:
+          type: string
+          enum: [number, red, black, green, odd, even, low, high]
+        betValue:
+          type: string
+        betAmount:
+          type: integer
+          minimum: 1
+      required: [sessionId, betType, betAmount]
+
+    SpinResult:
+      type: object
+      properties:
+        number:
+          type: integer
+          minimum: 0
+          maximum: 36
+        color:
+          type: string
+          enum: [red, black, green]
+        win:
+          type: boolean
+        payout:
+          type: integer
+        newBalance:
+          type: integer
+      required: [number, color, win, payout, newBalance]
+
+    LeaderboardEntry:
+      type: object
+      properties:
+        playerName:
+          type: string
+        balance:
+          type: integer
+        rank:
+          type: integer
+      required: [playerName, balance, rank]
+
+    Leaderboard:
+      type: object
+      properties:
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeaderboardEntry"
+      required: [entries]
+
+    CreateRoomBody:
+      type: object
+      properties:
+        sessionId:
+          type: string
+      required: [sessionId]
+
+    JoinRoomBody:
+      type: object
+      properties:
+        sessionId:
+          type: string
+      required: [sessionId]
+
+    RoomPlayer:
+      type: object
+      properties:
+        sessionId:
+          type: string
+        playerName:
+          type: string
+        balance:
+          type: integer
+        isHost:
+          type: boolean
+        betPlaced:
+          type: boolean
+        lastPayout:
+          type: integer
+      required: [sessionId, playerName, balance, isHost, betPlaced]
+
+    Room:
+      type: object
+      properties:
+        roomCode:
+          type: string
+        status:
+          type: string
+          enum: [waiting, spinning, result]
+        players:
+          type: array
+          items:
+            $ref: "#/components/schemas/RoomPlayer"
+        lastSpinNumber:
+          type: integer
+        lastSpinColor:
+          type: string
+        round:
+          type: integer
+      required: [roomCode, status, players, round]
+
+    RoomBetBody:
+      type: object
+      properties:
+        sessionId:
+          type: string
+        betType:
+          type: string
+          enum: [number, red, black, green, odd, even, low, high]
+        betValue:
+          type: string
+        betAmount:
+          type: integer
+          minimum: 1
+      required: [sessionId, betType, betAmount]
+
+    RoomBetResponse:
+      type: object
+      properties:
+        success:
+          type: boolean 
+        betPlaced:
+          type: boolean
+      required: [success, betPlaced]
+
+    SpinRoomBody:
+      type: object
+      properties:
+        sessionId:
+          type: string
+      required: [sessionId]
+
+    PlayerSpinResult:
+      type: object
+      properties:
+        sessionId:
+          type: string
+        playerName:
+          type: string
+        win:
+          type: boolean
+        payout:
+          type: integer
+        newBalance:
+          type: integer
+      required: [sessionId, playerName, win, payout, newBalance]
+
+    RoomSpinResult:
+      type: object
+      properties:
+        number:
+          type: integer
+          minimum: 0
+          maximum: 36
+        color:
+          type: string
+          enum: [red, black, green]
+        playerResults:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlayerSpinResult"
+        room:
+          $ref: "#/components/schemas/Room"
+      required: [number, color, playerResults, room]
+
+roulette-game/
+ ├── index.html
+ ├── style.css
+ ├── script.js
+
+================================================================================
+  END OF FILE
+================================================================================
